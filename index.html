@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="En">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=390, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="icon" href="/icon/Icon_index.png" />
+    <title>Счёт игроков</title>
+  </head>
+  <body>
+    <main class="screen">
+      <!-- Главная кнопка (открывает форму добавления) -->
+      <button class="add-btn main-add-btn" type="button">Add a player</button>
+
+      <!-- Форма добавления игрока (скрыта по умолчанию) -->
+      <section class="add-player-section hidden">
+        <div class="modal">
+          <button class="btn cancel-btn" type="button">Cancel</button>
+
+          <input
+            class="name-input"
+            type="text"
+            placeholder="PLAYER NAME"
+            value=""
+          />
+
+          <!-- ВАЖНО: это кнопка подтверждения, JS ищет confirm-add-btn -->
+          <button class="btn add-btn confirm-add-btn" type="button">
+            Add a player
+          </button>
+        </div>
+      </section>
+
+      <!-- Контейнер, куда JS будет добавлять player-card -->
+      <div class="players-list"></div>
+
+      <!-- Лидеры -->
+      <section class="leaders-section" id="leaders">
+        <div class="leaders">
+          <div class="leaders__trophy">🏆</div>
+
+          <div class="leaders__list">
+            <!-- <div class="leader-row">
+              <span class="leader-left">
+                <span class="leader-place">1.</span>
+                <span class="leader-name">ОЛЕГ</span>
+              </span>
+              <span class="leader-score">21</span>
+            </div> -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Кнопки навигации -->
+      <button class="scroll-top" type="button" aria-label="Наверх">⬆️</button>
+      <a href="#leaders" class="leaders-link" aria-label="К лидерам">🏆</a>
+
+      <script src="brain_btn.js"></script>
+    </main>
+  </body>
+  <script src="./js/brain.js"></script>
+  <script src="./js/brain_btn.js"></script>
+  <script src="./js/count.js"></script>
+  <script src="./js/scoret.js"></script>
+
+  <script>
+    // scroll_top.js
+    // Логика ТОЛЬКО для кнопки "Наверх" (.scroll-top)
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const topBtn = document.querySelector(".scroll-top");
+      if (!topBtn) {
+        console.error("scroll_top.js: не найдена кнопка .scroll-top");
+        return;
+      }
+
+      // Если скролл у контейнера .screen — используем его, иначе окно
+      const screen = document.querySelector(".screen");
+      const isScreenScrollable =
+        screen &&
+        getComputedStyle(screen).overflowY !== "visible" &&
+        getComputedStyle(screen).overflowY !== "hidden";
+
+      const scroller = isScreenScrollable ? screen : window;
+
+      const getScrollY = () =>
+        scroller === window ? window.scrollY : scroller.scrollTop;
+
+      const scrollToTop = () => {
+        if (scroller === window) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          scroller.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      };
+
+      const toggleBtn = () => {
+        const y = getScrollY();
+        // Показывать после небольшой прокрутки (можешь менять 150)
+        if (y > 150) topBtn.classList.add("is-visible");
+        else topBtn.classList.remove("is-visible");
+      };
+
+      // Клик
+      topBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        scrollToTop();
+      });
+
+      // Скролл
+      if (scroller === window) {
+        window.addEventListener("scroll", toggleBtn, { passive: true });
+      } else {
+        scroller.addEventListener("scroll", toggleBtn, { passive: true });
+      }
+
+      // старт
+      toggleBtn();
+    });
+  </script>
+</html>
