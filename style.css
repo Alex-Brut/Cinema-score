@@ -1,0 +1,681 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  scroll-behavior: smooth;
+}
+
+.hidden {
+  display: none !important;
+}
+:root {
+  --w: 390px;
+  --h: 844px;
+
+  --bg: #e9eef4;
+  --btn: #6d99f2;
+
+  --card-1: #1e1f22;
+  --card-2: #17181b;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  background: #111; /* вокруг "экрана" */
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter,
+    Arial, sans-serif;
+}
+
+.screen {
+  height: 100vh;
+  overflow-y: auto;
+  min-height: 100vh;
+  background: #e9eef4;
+  width: var(--w);
+  height: var(--h);
+  background: var(--bg);
+  padding: calc(env(safe-area-inset-top) + 56px) 22px 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn {
+  width: 100%;
+  height: 52px;
+  padding: 0; /* 🔴 важно */
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-player-section {
+  width: 100%;
+  padding: 24px 16px;
+
+  display: flex;
+  justify-content: center; /* по горизонтали */
+}
+
+/* сам блок */
+.modal {
+  width: 100%;
+  max-width: 360px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  text-align: center;
+}
+/* Кнопка "Добавить игрока" */
+.add-btn {
+  display: block;
+  margin: 0 auto 26px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--btn);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  font-size: 14px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Большая тёмная карточка */
+.empty-card {
+  width: 100%;
+  height: 720px;
+  border-radius: 20px; /* ← скругление 20px */
+  background: #1c1c1e; /* ← нужный фон */
+  position: relative;
+}
+.screen {
+  scroll-behavior: smooth;
+  padding-left: 0;
+  padding-right: 0;
+}
+.empty-card {
+  width: 100%;
+  border-radius: 20px 20px 0 0;
+}
+
+/* Кубок по центру сверху */
+.trophy {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 78px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.add-btn {
+  transition:
+    background-color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* наведение */
+.add-btn:hover {
+  background: #66a4ff;
+}
+
+/* нажатие */
+.add-btn:active {
+  background: #0e6fff;
+  transform: scale(0.97);
+  box-shadow: 0 6px 12px rgba(14, 111, 255, 0.35);
+}
+
+/* overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 120px;
+  z-index: 100;
+}
+
+/* modal card */
+.modal {
+  width: 100%;
+  max-width: 390px;
+  padding: 0 24px;
+  text-align: center;
+}
+
+/* cancel */
+.cancel-btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 999px;
+  background: #ff0000;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+
+  transition:
+    background-color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* наведение */
+.cancel-btn:hover {
+  background: #890d0d;
+}
+
+/* нажатие */
+.cancel-btn:active {
+  background: #890d0d;
+  transform: scale(0.97);
+  box-shadow: 0 6px 12px rgba(137, 13, 13, 0.45);
+}
+
+.name-input {
+  width: 100%;
+  height: 56px;
+  border-radius: 999px;
+  border: 4px solid #66a4ff; /* обводка 4px, цвет */
+  background: #fff;
+
+  text-align: center; /* текст по центру */
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #66a4ff;
+
+  outline: none;
+  margin-bottom: 18px;
+}
+
+/* при фокусе — лёгкий акцент */
+.name-input:focus {
+  border-color: #0e6fff;
+}
+
+.player-card {
+  background: #fff;
+  border-radius: 20px;
+  margin: 16px;
+  padding: 16px 16px 20px;
+  position: relative;
+
+  overflow: visible; /* ничего не режем */
+}
+
+.player-center {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-top: 6px;
+  padding-bottom: 22px;
+}
+
+/* кнопки всегда в 2х2 и не расползаются */
+.player-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 56px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 14px;
+  justify-content: center;
+}
+.control-row {
+  display: contents;
+} /* если у тебя были строки — “схлопнем” */
+
+/* счёт закреплён справа и не перекрывается */
+.player-score {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+}
+/* имя */
+.player-name {
+  display: inline-block;
+  background: #6d99f2;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.players-list {
+  padding-bottom: 16px;
+}
+
+/* блок кнопок */
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* строка кнопок */
+.control-row {
+  display: flex;
+  gap: 14px;
+}
+
+/* общая кнопка */
+.circle-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+}
+
+/* цвета */
+.circle-btn.green {
+  background: #0f9a4e;
+}
+.circle-btn.blue {
+  background: #4f8cff;
+}
+.circle-btn.red {
+  background: #ff0000;
+}
+.circle-btn.black {
+  background: #000;
+}
+
+/* счёт */
+.player-score {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  font-size: 40px;
+  font-weight: 900;
+  color: #000;
+}
+
+/* имя */
+.player-name {
+  background: #6d99f2;
+  color: #fff;
+  padding: 4px 41px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 20px;
+}
+
+/* кнопки */
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.control-row {
+  display: flex;
+  gap: 14px;
+}
+
+/* счёт — НЕ по центру */
+.player-score {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  font-size: 40px;
+  font-weight: 900;
+  color: #000;
+}
+
+.circle-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border 0.15s ease;
+}
+
+/* базовые цвета */
+.green {
+  background: #42c878;
+}
+.blue {
+  background: #6ea3ff;
+}
+.red {
+  background: #ff0000;
+}
+.black {
+  background: #111;
+}
+
+/* АКТИВНОЕ состояние (нажатие) */
+.circle-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* --- СПЕЦИАЛЬНЫЕ active-стили как справа на скрине --- */
+
+/* +1 (ярко-зелёный) */
+.green:active {
+  background: #02a83c;
+}
+
+/* +2 (ярко-синий) */
+.blue:active {
+  background: #0b63ff;
+}
+
+/* X (тёмно-красный) */
+.red:active {
+  background: #8b0000;
+}
+
+/* -1 (белый с обводкой) */
+.black:active {
+  background: #fff;
+  color: #ff0000;
+  border: 4px solid #000;
+}
+
+/* блок лидеров */
+.leaders {
+  margin: 18px 0 0;
+  background: #1c1c1e;
+  border-radius: 20px;
+  padding: 18px 18px 28px;
+}
+
+/* кубок */
+.leaders__trophy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 72px;
+  margin: 18px 0 18px;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+}
+
+/* список */
+.leaders__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* строка лидера */
+.leader-row {
+  height: 54px;
+  background: #6d99f2;
+  border-radius: 999px;
+  padding: 0 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* слева: место + имя */
+.leader-left {
+  color: #fff;
+  font-weight: 900;
+  font-size: 32px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* справа: очки */
+.leader-score {
+  color: #fff;
+  font-weight: 900;
+  font-size: 32px;
+}
+
+/* секция на остаток экрана */
+.screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #e9eef4;
+  height: 100%;
+  width: 100%;
+  overflow: auto;
+}
+
+/* секция лидеров — заливает ВСЁ до низа */
+.leaders-section {
+  background: #1c1c1e;
+  padding: 16px;
+  padding-bottom: 800px;
+  border-radius: 20px;
+  overflow: visible;
+  height: auto;
+}
+
+/* внутренняя карточка — фиксируем высоту и даём скролл списку */
+
+/* список лидеров — скролл, чтобы не расползалось */
+.leaders__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding-bottom: 6px;
+}
+
+/* полоска лидера — не слипается и одинаковая */
+.leader-row {
+  height: 54px;
+  margin-bottom: 30px;
+  flex: 0 0 auto;
+}
+
+.scroll-top {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  background: #6d99f2;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+}
+
+.leaders-link {
+  position: fixed;
+  left: 16px; /* слева */
+  bottom: 24px;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+
+  background: #1c1c1e;
+  color: #ffd84d;
+  font-size: 22px;
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  z-index: 1000;
+}
+.delete-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  z-index: 99999; /* 🔥 поверх всего */
+}
+
+.delete-modal {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.35);
+
+  display: flex;
+  flex-direction: column; /* 🔑 всё друг под другом */
+  align-items: center; /* 🔑 всё по центру */
+  gap: 14px;
+  text-align: center;
+}
+
+.delete-title {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  margin: 0; /* 🔑 убираем любые сдвиги */
+}
+
+.delete-name {
+  display: inline-block;
+  background: #6d99f2;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-size: 16px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  margin: 0; /* 🔑 */
+}
+
+/* ДА / НЕТ — расположение не трогаем */
+.delete-actions {
+  width: 100%;
+  display: flex;
+  justify-content: space-between; /* ДА слева, НЕТ справа */
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.delete-yes,
+.delete-no {
+  flex: 1;
+  height: 56px;
+  border: none;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 34px;
+  letter-spacing: 0.5px;
+  color: #fff;
+
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.delete-yes {
+  background: #ff0000;
+}
+.delete-no {
+  background: #42c878;
+}
+
+/* ❗ анимация запускается ТОЛЬКО когда добавлен класс */
+.name-input.input-error {
+  border-color: #ff0000 !important;
+  animation: inputShake 0.35s ease;
+}
+
+@keyframes inputShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+.scroll-top {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.scroll-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}

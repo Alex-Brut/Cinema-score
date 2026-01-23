@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="En">
   <head>
     <meta charset="utf-8" />
@@ -67,6 +67,10 @@
   <script src="./js/scoret.js"></script>
 
   <script>
+    window.addEventListener("beforeunload", (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    });
     // scroll_top.js
     // Логика ТОЛЬКО для кнопки "Наверх" (.scroll-top)
 
