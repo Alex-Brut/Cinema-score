@@ -32,8 +32,9 @@ body {
   display: flex;
   justify-content: center;
   background: #111; /* вокруг "экрана" */
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "SF Pro Text", Inter, Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter,
+    Arial, sans-serif;
 }
 
 .screen {
@@ -99,7 +100,6 @@ body {
   font-size: 14px;
   line-height: 1;
   text-transform: uppercase;
-  box-shadow: 0 10px 18px rgba(109, 153, 242, 0.28);
 }
 
 /* Большая тёмная карточка */
@@ -108,7 +108,6 @@ body {
   height: 720px;
   border-radius: 20px; /* ← скругление 20px */
   background: #1c1c1e; /* ← нужный фон */
-  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.35);
   position: relative;
 }
 .screen {
@@ -132,7 +131,9 @@ body {
 }
 
 .add-btn {
-  transition: background-color 0.25s ease, transform 0.15s ease,
+  transition:
+    background-color 0.25s ease,
+    transform 0.15s ease,
     box-shadow 0.15s ease;
 }
 
@@ -180,7 +181,9 @@ body {
   letter-spacing: 0.5px;
   margin-bottom: 18px;
 
-  transition: background-color 0.25s ease, transform 0.15s ease,
+  transition:
+    background-color 0.25s ease,
+    transform 0.15s ease,
     box-shadow 0.15s ease;
 }
 
@@ -367,8 +370,12 @@ body {
   align-items: center;
   justify-content: center;
 
-  transition: transform 0.12s ease, box-shadow 0.12s ease,
-    background-color 0.15s ease, color 0.15s ease, border 0.15s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border 0.15s ease;
 }
 
 /* базовые цвета */
@@ -421,7 +428,6 @@ body {
   background: #1c1c1e;
   border-radius: 20px;
   padding: 18px 18px 28px;
-  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.28);
 }
 
 /* кубок */
@@ -451,8 +457,6 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  box-shadow: 0 14px 18px rgba(109, 153, 242, 0.22);
 }
 
 /* слева: место + имя */
@@ -626,7 +630,9 @@ body {
   letter-spacing: 0.5px;
   color: #fff;
 
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .delete-yes {
@@ -664,7 +670,9 @@ body {
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 .scroll-top.is-visible {
   opacity: 1;
